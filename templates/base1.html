@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="/static/style.css" rel="stylesheet">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="icon" type="image/icon" href="{{ url_for('static', filename='images/PostBayIcon.ico') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container-nav">
+            <a class="navbar-brand" href="#">PostBay</a>
+            <form class="d-flex" role="search">
+                <input class="form-control" type="search" placeholder="Search for a user" aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+        </div>
+    </nav>
+    {% block content %}
+    {% endblock %} 
+</body>
+</html>

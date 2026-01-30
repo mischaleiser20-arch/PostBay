@@ -1,0 +1,47 @@
+{% extends "base1.html" %}
+{% block title %}Home Page{% endblock %}
+{% block content %}
+<div class="layout">
+    <aside class="left-side">
+        <div class="profile-card">
+            <a class="profile-pic-link" href="#"><img src="https://placehold.co/60x60" alt="Profile Placeholder" class="profile-pic"></a>
+            <div class="profile-info">
+                <a class="username-link" href="#"><div class="username">Username</div></a>
+                <div class="email">user@email.com</div>
+            </div>
+        </div>
+
+        <ul class="menu">
+            <li><a class="menu-link" href="#"><i class="fa-solid fa-house"></i>Home</a></li>
+            <li><a class="menu-link" href="#"><i class="fa-regular fa-compass"></i>Explore</a></li>
+            <li><a class="menu-link" href="#"><i class="fa-regular fa-bell"></i>Notification</a></li>
+            <li><a class="menu-link" href="#"><i class="fa-regular fa-message"></i>Messages</a></li>
+            <li><a class="menu-link" href="#"><i class="fa-regular fa-bookmark"></i>Bookmarks</a></li>
+            <li><a class="menu-link" href="#"><i class="fa-solid fa-chart-line"></i>Analytics</a></li>
+            <li><a class="menu-link" href="#"><i class="fa-regular fa-eye"></i>Theme</a></li>
+            <li><a class="menu-link" href="#"><i class="fa-solid fa-gear"></i>Settings</a></li>
+        </ul>
+    </aside>
+
+    <main class="middle-side">
+        <form class="post-form" method="POST">
+            <div class="post-wrapper">
+                <input class="post-field" type="text" name="post" placeholder="Write a post" aria-label="Post">
+                <button type="submit" class="send-btn">Send</button>
+            </div>
+        </form>
+        <div class="post-feed">
+            {% for post in posts %}
+                <div class="post">
+                    <p class="post-user">{{ post.user }}</p>
+                    <p class="post-text">{{ post.text }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <aside class="right-side">
+        Right content
+    </aside>
+</div>
+{% endblock %}
