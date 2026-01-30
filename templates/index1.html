@@ -1,5 +1,5 @@
 {% extends "base1.html" %}
-{% block title %}Home Page{% endblock %}
+{% block title %}PostBay{% endblock %}
 {% block content %}
 <div class="layout">
     <aside class="left-side">
@@ -24,24 +24,31 @@
     </aside>
 
     <main class="middle-side">
-        <form class="post-form" method="POST">
-            <div class="post-wrapper">
-                <input class="post-field" type="text" name="post" placeholder="Write a post" aria-label="Post">
-                <button type="submit" class="send-btn">Send</button>
-            </div>
-        </form>
+        <div class="feed-screen">
+            <p>Your Feed</p>
+        </div>
         <div class="post-feed">
             {% for post in posts %}
                 <div class="post">
-                    <p class="post-user">{{ post.user }}</p>
-                    <p class="post-text">{{ post.text }}</p>
+                    <p class="post-user">{{ post.username }}</p>
+                    <p class="post-text">{{ post.title }}</p>
                 </div>
             {% endfor %}
         </div>
     </main>
 
-    <aside class="right-side">
-        Right content
-    </aside>
+    <form class="right-side" method="POST">
+        Username
+        <input class="create-field-username" type="text" name="username-field" placeholder="Enter your Username" maxlength="30" required>
+        Title
+        <input class="create-field-title" type="text" name="title-field" placeholder="Write somthing" maxlength="30" required>
+        Context
+        <textarea class="create-field-content" type="text" name="post-content" placeholder="Give some context" maxlength="350"></textarea>
+        <div class="btn-row">
+            <button type="button" class="add-picture-btn">Add picture</button>
+            <button type="submit" class="create-post-btn">Create</button>
+            <button type="reset" class="scrap-post-btn">Scrap</button>
+        </div>
+    </form>
 </div>
 {% endblock %}

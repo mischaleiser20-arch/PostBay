@@ -7,9 +7,10 @@ posts = []
 @app.route("/", methods=["GET", "POST"])
 def home():
     if request.method == "POST":
-        text = request.form.get("post")
-        if text:
-            posts.insert(0, {"user": "Username", "text": text})
+        title = request.form.get("title-field")
+        username = request.form.get("username-field")
+        if title and username:
+            posts.insert(0, {"username": username, "title": title})
         return redirect(url_for("home"))
     
     return render_template("index1.html", posts=posts)
