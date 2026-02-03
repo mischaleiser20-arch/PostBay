@@ -30,8 +30,26 @@
         <div class="post-feed">
             {% for post in posts %}
                 <div class="post">
-                    <p class="post-user">{{ post.username }}</p>
-                    <p class="post-text">{{ post.title }}</p>
+                    <div class="post-top-part">
+                        <p class="post-text">{{ post.title }}</p>
+                    </div>
+                    <div class="post-inner-part">
+                    </div>
+                    <div class="post-actions">
+                        <form method="POST" action="/post/{{ post.id }}/like" style="display: inline;">
+                            <button type="submit" class="like-btn">
+                                <i class="fa-regular fa-thumbs-up"></i>
+                                <span class="like-count">{{ post.likes }}</span>
+                            </button>
+                        </form>
+                        <form method="POST" action="/post/{{ post.id }}/dislike" style="display: inline;">
+                            <button type="submit" class="dislike-btn">
+                                <i class="fa-regular fa-thumbs-down"></i>
+                                <span class="dislike-count">{{ post.dislikes }}</span>
+                            </button>
+                        </form>
+                        <p class="post-user-write"> posted by: {{ post.username }}</p>
+                    </div>
                 </div>
             {% endfor %}
         </div>
