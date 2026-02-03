@@ -278,7 +278,8 @@ body {
     overflow-wrap: break-word;
     white-space: normal;
     margin: 8px 8px 8px;
-    font-size: 18px;
+    font-size: 28px;
+    font-weight: bold;
 }
 
 .post-actions {
@@ -303,6 +304,38 @@ body {
     transition: background-color 0.3s;
     height: 25px;
     width: 47px;
+}
+
+.like-btn {
+    color: #07b364;
+}
+
+.like-btn:hover {
+    color: white;
+    background-color: #07b364;
+    border: 1px solid white;
+}
+
+.like-btn:active {
+    color: white;
+    background-color: #036e3c;
+    border: 1px solid white;
+}
+
+.dislike-btn {
+    color: red;
+}
+
+.dislike-btn:hover {
+    color: white;
+    background-color: red;
+    border: 1px solid white;
+}
+
+.dislike-btn:active {
+    color: white;
+    background-color: rgb(146, 0, 0);
+    border: 1px solid white;
 }
 
 .post-user-write {
