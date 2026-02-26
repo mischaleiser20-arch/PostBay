@@ -416,7 +416,7 @@ body {
     color: #f0ececfd;
     font-size: 24px;
     font-weight: bold;
-    transition: background-color 0.2s, color 0.2s, padding 0.5s;
+    transition: background-color 0.2s, color 0.2s, padding 0.5s, transform 0.3s;
     margin-left: -10px;
 }
 
@@ -434,7 +434,7 @@ body {
 .menu-link:hover {
     cursor: pointer;
     background-color: rgba(235, 255, 247, 0.205);
-    padding: 15px;
+    transform: scale(1.02); 
 }
 
 .menu-link:active {
