@@ -158,8 +158,10 @@ body {
     color: rgb(167, 166, 166);
 }
 
-.btn-row {
-    transition: background-color 0.5s;
+.add-picture-btn,
+.create-post-btn,
+.scrap-post-btn {
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .add-picture-btn {
