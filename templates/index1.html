@@ -49,6 +49,11 @@
                             </button>
                         </form>
                         <p class="post-user-write"> posted by: {{ post.username }}</p>
+                        <form method="POST" action="/post/{{ post.id }}/delete" style="display: inline; margin-left: auto;">
+                            <button type="submit" class="delete-btn" onclick="return confirm('Delete this post?')">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </form>
                     </div>
                 </div>
             {% endfor %}

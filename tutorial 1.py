@@ -46,7 +46,14 @@ def dislike_post(post_id):
     if post:
         post.dislikes += 1
         db.session.commit()
-    return redirect(url_for("home"))    
+    return redirect(url_for("home"))   
+
+@app.route("/post/<int:post_id>/delete", methods=["POST"])
+def delete_post(post_id):
+    post = Post.query.get_or_404(post_id)
+    db.session.delete(post)
+    db.session.commit()
+    return redirect(url_for('home')) 
 
 
 if __name__ == "__main__":
